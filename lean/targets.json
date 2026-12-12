@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-025220-E34B-GraphBStructuralMinimumAbelianCayleyHostOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a structural proof that the graph $B$ has no induced embedding into a finite abelian Cayley graph of order $16$, $17$, $18$ or $19$. The proof should establish these exclusions independently of the SAT search and the computer-assisted classification of degree-five hosts.\n\nThe proof of Theorem 5.1 gives $\\eta(B)\\geq 16$ without computation. Proposition 4.15 raises the lower bound to $17$ using the degree-five classification. Theorem 4.22 gives an explicit host of order $20$, and Theorem 5.1 establishes $\\eta(B)=20$ using checked SAT certificates. A structural exclusion of the four orders completes the requested structural proof of this minimum. The Lean goal states the exclusion of those orders.",
+          "title": "A structural lower bound for the abelian Cayley host order of graph B",
+          "value": "A structural obstruction at the four remaining orders would explain the known minimum and go beyond the strongest Erdős–Kelly bound obtained from a lower bound on the host degree."
+        },
+        "zh": {
+          "statement": "给出结构论证，证明图 $B$ 无法诱导嵌入阶数为 $16$、$17$、$18$ 或 $19$ 的有限阿贝尔凯莱图。所求论证应独立于 SAT 搜索和对五度宿主的计算辅助分类。\n\n定理 5.1 的证明先无需计算得到 $\\eta(B)\\geq 16$。命题 4.15 借助五度宿主的分类将下界提高到 $17$。定理 4.22 给出 $20$ 阶的显式宿主，定理 5.1 用经校验的 SAT 证书确立 $\\eta(B)=20$。从结构上排除这四个阶数即可完成原题所求的最小性证明。Lean 目标断言这四个阶数均无法实现。",
+          "title": "图 B 的最小阿贝尔凯莱宿主阶数的结构下界",
+          "value": "从结构上排除余下的四个阶数，可以解释已知最小值，并超越宿主度数下界所能给出的最强 Erdős–Kelly 下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem Two, the request for a structural argument for the minimum host order of the graph named B.",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka pose the structural question in Problem Two. They give the explicit host of order twenty in Theorem Four dot Twenty-Two and establish the exact minimum using checked SAT exclusions in Theorem Five dot One. The proof starts the search at the lower bound of sixteen proved without computation. Proposition Four dot Fifteen obtains seventeen using the computer-assisted degree-five classification.",
+        "revision": "577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
+        "sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b"
+      },
+      "state": "preparing",
+      "target_digest": "79862687819c9ece1682500885237a989bc194c9eb21c05d0c83ac210a6e9a97"
+    }
+  }
 }
