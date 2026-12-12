@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite vertex type contains all eleven labels from zero to ten, and every edge has two different endpoints in that range.",
+      "clause": "graph-copies-and-edges",
+      "conclusion": "The first fourteen listed pairs give the seven edges in Equation Nine twice, without the original edge from c to d.",
+      "definitions": "Definition Four dot Fourteen uses the graph from Definition Four dot One, with a subdivision vertex inserted on the edge joining c and d.",
+      "dependencies": "Definition Four dot One identifies the subdivided edge, and Definition Four dot Fourteen and Equation Nine specify both copies.",
+      "hypotheses": "The two copies occupy disjoint blocks of five vertices, and the complete vertex type reserves one further vertex for the join.",
+      "nonvacuity": "The fixed graph has eleven vertices and sixteen edges, including seven edges in each explicitly listed copy.",
+      "quantifiers": "The index runs through both copies, and each copy uses the same five vertex roles and the same seven unordered edge pairs.",
+      "scope_and_credit": "Fokam Souop and Bitjoka give the graph definition and edge list. The finite numbering records precisely their construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No listed pair is a loop, and no edge directly joins the two copies. The new vertex has degree two.",
+      "clause": "join-and-undirected-adjacency",
+      "conclusion": "Vertices four and nine are exactly the neighbors of vertex ten. The adjacency definition also recovers every edge in reverse orientation.",
+      "definitions": "Vertex ten is the joining vertex, and vertices four and nine are the subdivision vertices in the first and second copies.",
+      "dependencies": "The definition of adjacency uses only membership in the displayed edge list. Its final two pairs come from Definition Four dot Fourteen.",
+      "hypotheses": "The original two copies are disjoint. The only new edges join the new vertex to the two subdivision vertices.",
+      "nonvacuity": "The two joining edges are expressly present and connect both copies through the new vertex.",
+      "quantifiers": "Adjacency may be queried for any ordered pair of vertices, with both orientations of each listed unordered edge accepted.",
+      "scope_and_credit": "The two added edges follow the authors’ graph construction. Symmetric list membership represents adjacency in their simple undirected graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symmetry condition allows a nonzero element equal to its own inverse. It still excludes the additive identity.",
+      "clause": "finite-abelian-host",
+      "conclusion": "Any witness to a forbidden host must have a symmetric, zero-free connection set, exactly as in the paper’s Cayley graph definition.",
+      "definitions": "The connection set is a subset of the host group that omits the identity and is closed under taking additive inverses.",
+      "dependencies": "Section Two, subsection One specifies the connection set immediately before Definition Two dot One. The Lean group assumptions provide subtraction.",
+      "hypotheses": "The group carries a finite type instance and an additive commutative group instance. The connection set satisfies both stated conditions.",
+      "nonvacuity": "Finite cyclic groups realize every order under consideration as group domains, and the connection set conditions themselves admit sets.",
+      "quantifiers": "The target ranges over every finite additive commutative group in the stated cardinality interval and every possible connection set for it.",
+      "scope_and_credit": "The paper permits any connection set with these properties. The target covers the same class, including sets that do not generate the host group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence is restricted to distinct vertices as in Definition Two dot One. Zero exclusion and the edge list also preclude loops.",
+      "clause": "induced-injective-labeling",
+      "conclusion": "Both adjacency and nonadjacency are preserved, because the target uses an equivalence between adjacency and membership of the difference.",
+      "definitions": "An induced embedding is an injective labeling into the host group whose label differences detect exactly the source edges.",
+      "dependencies": "The label-difference rule is Definition Two dot One, and source adjacency is the symmetrized edge list from Definition Four dot Fourteen.",
+      "hypotheses": "The labeling is injective on the eleven vertices. The adjacency test is applied to distinct vertices and uses the permitted connection set.",
+      "nonvacuity": "Eleven source vertices fit in each of the four host cardinalities. The exclusion concerns the induced adjacency conditions on injective labelings.",
+      "quantifiers": "A proposed embedding assigns a label to every source vertex. The edge equivalence is required for every pair of distinct source vertices.",
+      "scope_and_credit": "Fokam Souop and Bitjoka define induced embeddings using subtraction in this order. Symmetry of the connection set makes either vertex order equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes sixteen and nineteen. Theorem Five dot One gives the independent bound below sixteen, and Theorem Four dot Twenty-Two supplies a host at twenty.",
+      "clause": "structural-exclusion-of-four-orders",
+      "conclusion": "The target negates the existence of an induced embedding in the entire four-order interval. The earlier lower bound and explicit host then give minimum twenty.",
+      "definitions": "The order is the cardinality of the host group. The paper defines the minimum as the least order among hosts admitting an induced embedding.",
+      "dependencies": "The proof of Theorem Five dot One gives the preliminary bound via Theorem Three dot Six, Corollary Four dot Four and counting. Theorem Four dot Twenty-Two supplies the construction.",
+      "hypotheses": "The Lean lower bound is inclusive at sixteen and the upper bound is strict at twenty. Both compare natural number cardinalities.",
+      "nonvacuity": "The interval contains four possible group orders, and the explicit twenty-element host establishes that the minimum in the original question is defined.",
+      "quantifiers": "For each finite abelian group of order sixteen, seventeen, eighteen or nineteen, the conclusion excludes every allowed connection set and labeling.",
+      "scope_and_credit": "Section Eight, Problem Two explicitly asks for the structural argument for graph B. The authors establish the number by SAT in Theorem Five dot One. Lean checks the mathematical exclusion, and source review records the requested method.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ef7266afb364d2f00c2dfda783816650a2e80c7a2307324d2b6ee1864584d3a",
+  "repository": "lean4human/L4H-20261212-025220-E34B-GraphBStructuralMinimumAbelianCayleyHostOrder",
+  "reviewer_operation": "site-review-I--IIEOmfTEyLjhZWZhJk8gth8vwh3VEerEklX2Gweg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Two explicitly includes the graph B structural question. The proof of Theorem Five dot One gives a bound of sixteen before any computer assistance, and Theorem Four dot Twenty-Two gives a host of order twenty. Thus a structural exclusion at each of the four intervening orders supplies the outstanding lower-bound argument. The frozen manuscript states the proof-method requirement. The Lean target checks the mathematical exclusion through the exact graph, host and induced-embedding definitions.",
+  "source_digest": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b",
+  "target_id": "proposition"
+}

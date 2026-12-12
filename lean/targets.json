@@ -24,6 +24,30 @@
           "value": "从结构上排除余下的四个阶数，可以解释已知最小值，并超越宿主度数下界所能给出的最强 Erdős–Kelly 下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints sixteen and nineteen are included, while twenty is the constructive upper boundary. Inverse-fixed nonzero generators are allowed, and the adjacency test is on distinct vertices.",
+        "correspondence": {
+          "conclusion": "No graph B embedding exists in any finite abelian Cayley host of order sixteen through nineteen. This is the four-order exclusion needed for the requested structural lower bound.",
+          "correspondence": "The paper supplies a computation-free lower bound of sixteen and an explicit host of order twenty. In that context, the four exclusions give exactly the remaining mathematical content for the minimum.",
+          "definitions": "Definition Two dot One and the preceding connection-set paragraph specify the induced embedding. Definition Four dot Fourteen and Equation Nine specify graph B.",
+          "hypotheses": "All groups are finite and abelian, the connection set is symmetric and excludes zero, and the vertex map is injective with an adjacency equivalence on distinct vertices.",
+          "reviewer": "site-review-I--IIEOmfTEyLjhZWZhJk8gth8vwh3VEerEklX2Gweg",
+          "scope": "The source request concerns graph B and asks for a structural argument. The Lean proposition expresses the host exclusion, and the manuscript specifies independence from the SAT search and the computer-assisted degree-five classification.",
+          "source_statement": "Section Eight, Problem Two expressly asks for a structural argument proving the minimum abelian Cayley host order of graph B is twenty."
+        },
+        "dependencies": "Only Mathlib appears in the frozen Lean file. The structural preliminary lower bound and the order-twenty construction are literature context, with theorem locations fixed in the review evidence.",
+        "domains": "The source graph has eleven fixed vertices. Host elements range over finite additive commutative groups, connection elements over subsets of those groups, and labels over maps from the fixed vertices.",
+        "evidence": {
+          "audit_sha256": "d98aa81ec12b3f8253e8b5e39a288fc25263b72f6301db88345385d9cda9316c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ef7266afb364d2f00c2dfda783816650a2e80c7a2307324d2b6ee1864584d3a"
+        },
+        "nonvacuity": "The four orders are realized by finite cyclic groups and accommodate injections from the eleven vertices. The explicit host at order twenty makes the minimum well-defined.",
+        "preparer": "site-publication-577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
+        "reviewer": "site-review-I--IIEOmfTEyLjhZWZhJk8gth8vwh3VEerEklX2Gweg",
+        "source_sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b",
+        "target_digest": "79862687819c9ece1682500885237a989bc194c9eb21c05d0c83ac210a6e9a97"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
         "sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79862687819c9ece1682500885237a989bc194c9eb21c05d0c83ac210a6e9a97"
     }
   }

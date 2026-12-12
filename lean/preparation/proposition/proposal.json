@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Form $B$ from two disjoint copies $J_1,J_2$ of the graph obtained by subdividing one edge of $K_4$. For each $i\\in\\{1,2\\}$, the vertices of $J_i$ are $a_i,b_i,c_i,d_i,s_i$, with edge set\n\n$$E(J_i)=\\{a_i b_i,a_i c_i,a_i d_i,b_i c_i,b_i d_i,c_i s_i,d_i s_i\\}.$$",
+      "id": "graph-copies-and-edges",
+      "lean_fragment": "def fokamBEdges : List (Fin 11 × Fin 11) :=\n  [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 4),\n   (5, 6), (5, 7), (5, 8), (6, 7), (6, 8), (7, 9), (8, 9),\n   (4, 10), (9, 10)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Add a new vertex $z$ with exactly two neighbours $s_1$ and $s_2$.",
+      "id": "join-and-undirected-adjacency",
+      "lean_fragment": "   (4, 10), (9, 10)]\n\ndef fokamBAdj (u v : Fin 11) : Prop :=\n  (u, v) ∈ fokamBEdges ∨ (v, u) ∈ fokamBEdges",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A host $\\operatorname{Cay}(\\Gamma,S)$ uses a finite abelian group $\\Gamma$ written additively and a set $S\\subseteq\\Gamma\\setminus\\{0\\}$ with $S=-S$.",
+      "id": "finite-abelian-host",
+      "lean_fragment": "  ∀ (Γ : Type) [AddCommGroup Γ] [Fintype Γ],\n    16 ≤ Fintype.card Γ →\n    Fintype.card Γ < 20 →\n    ¬ ∃ (S : Set Γ) (label : Fin 11 → Γ),\n      0 ∉ S ∧\n      (∀ s : Γ, s ∈ S ↔ -s ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $\\lambda\\colon V(B)\\to\\Gamma$ such that, for distinct $u,v\\in V(B)$, $uv\\in E(B)$ exactly when $\\lambda(u)-\\lambda(v)\\in S$.",
+      "id": "induced-injective-labeling",
+      "lean_fragment": "Function.Injective label ∧\n      ∀ u v : Fin 11, u ≠ v → (fokamBAdj u v ↔ label u - label v ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a structural proof that the graph $B$ has no induced embedding into a finite abelian Cayley graph of order $16$, $17$, $18$ or $19$. The proof should establish these exclusions independently of the SAT search and the computer-assisted classification of degree-five hosts.\n\nThe proof of Theorem 5.1 gives $\\eta(B)\\geq 16$ without computation. Proposition 4.15 raises the lower bound to $17$ using the degree-five classification. Theorem 4.22 gives an explicit host of order $20$, and Theorem 5.1 establishes $\\eta(B)=20$ using checked SAT certificates. A structural exclusion of the four orders completes the requested structural proof of this minimum. The Lean goal states the exclusion of those orders.",
+      "id": "structural-exclusion-of-four-orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (Γ : Type) [AddCommGroup Γ] [Fintype Γ],\n    16 ≤ Fintype.card Γ →\n    Fintype.card Γ < 20 →\n    ¬ ∃ (S : Set Γ) (label : Fin 11 → Γ),\n      0 ∉ S ∧\n      (∀ s : Γ, s ∈ S ↔ -s ∈ S) ∧\n      Function.Injective label ∧\n      ∀ u v : Fin 11, u ≠ v → (fokamBAdj u v ↔ label u - label v ∈ S)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition requires exclusion of induced embeddings at each host order from sixteen through nineteen. Combined with the existing structural lower bound and the twenty-element construction, this gives the lower-bound step needed to establish the minimum structurally.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka ask the structural question in Problem Two of Section Eight. Their Theorem Four dot Twenty-Two constructs a host of order twenty. Their proof of Theorem Five dot One begins at the structural lower bound of sixteen and obtains the exact order using checked SAT certificates.",
+      "motivation": "The minimum host order of graph B is twenty. The authors ask for a structural explanation of why smaller finite abelian Cayley hosts are impossible. Degree bounds coupled with the Erdős–Kelly conditions reach only seventeen.",
+      "statement": "Give a structural proof that the graph $B$ has no induced embedding into a finite abelian Cayley graph of order $16$, $17$, $18$ or $19$. The proof should establish these exclusions independently of the SAT search and the computer-assisted classification of degree-five hosts.\n\nThe proof of Theorem 5.1 gives $\\eta(B)\\geq 16$ without computation. Proposition 4.15 raises the lower bound to $17$ using the degree-five classification. Theorem 4.22 gives an explicit host of order $20$, and Theorem 5.1 establishes $\\eta(B)=20$ using checked SAT certificates. A structural exclusion of the four orders completes the requested structural proof of this minimum. The Lean goal states the exclusion of those orders.",
+      "title": "A structural lower bound for the abelian Cayley host order of graph B"
+    },
+    "zh": {
+      "contribution": "冻结命题要求排除十六至十九阶的全部诱导嵌入。结合原文无需计算得到的十六阶下界和显式二十阶构造，这四个阶数的排除构成最小性结构论证所需的下界部分。",
+      "credit": "Rigobert Fokam Souop 与 Laurent Bitjoka 在第八节问题二提出结构论证的要求。作者在定理四点二十二构造二十阶宿主，并在定理五点一的证明中先给出十六阶下界，再使用经校验的 SAT 证书得到精确最小值。",
+      "motivation": "图 B 的最小宿主阶数是二十。原作者要求从结构上解释为什么更小的有限阿贝尔凯莱图无法作为诱导宿主。结合埃尔德什–凯利计数条件使用宿主度数下界，最多得到十七阶下界。",
+      "statement": "给出结构论证，证明图 $B$ 无法诱导嵌入阶数为 $16$、$17$、$18$ 或 $19$ 的有限阿贝尔凯莱图。所求论证应独立于 SAT 搜索和对五度宿主的计算辅助分类。\n\n定理 5.1 的证明先无需计算得到 $\\eta(B)\\geq 16$。命题 4.15 借助五度宿主的分类将下界提高到 $17$。定理 4.22 给出 $20$ 阶的显式宿主，定理 5.1 用经校验的 SAT 证书确立 $\\eta(B)=20$。从结构上排除这四个阶数即可完成原题所求的最小性证明。Lean 目标断言这四个阶数均无法实现。",
+      "title": "图 B 的最小阿贝尔凯莱宿主阶数的结构下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-025220-E34B-GraphBStructuralMinimumAbelianCayleyHostOrder",
+  "review_scope": {
+    "boundary_cases": "Both endpoints sixteen and nineteen are included, while twenty is the constructive upper boundary. Inverse-fixed nonzero generators are allowed, and the adjacency test is on distinct vertices.",
+    "correspondence": {
+      "conclusion": "No graph B embedding exists in any finite abelian Cayley host of order sixteen through nineteen. This is the four-order exclusion needed for the requested structural lower bound.",
+      "correspondence": "The paper supplies a computation-free lower bound of sixteen and an explicit host of order twenty. In that context, the four exclusions give exactly the remaining mathematical content for the minimum.",
+      "definitions": "Definition Two dot One and the preceding connection-set paragraph specify the induced embedding. Definition Four dot Fourteen and Equation Nine specify graph B.",
+      "hypotheses": "All groups are finite and abelian, the connection set is symmetric and excludes zero, and the vertex map is injective with an adjacency equivalence on distinct vertices.",
+      "reviewer": "site-review-I--IIEOmfTEyLjhZWZhJk8gth8vwh3VEerEklX2Gweg",
+      "scope": "The source request concerns graph B and asks for a structural argument. The Lean proposition expresses the host exclusion, and the manuscript specifies independence from the SAT search and the computer-assisted degree-five classification.",
+      "source_statement": "Section Eight, Problem Two expressly asks for a structural argument proving the minimum abelian Cayley host order of graph B is twenty."
+    },
+    "dependencies": "Only Mathlib appears in the frozen Lean file. The structural preliminary lower bound and the order-twenty construction are literature context, with theorem locations fixed in the review evidence.",
+    "domains": "The source graph has eleven fixed vertices. Host elements range over finite additive commutative groups, connection elements over subsets of those groups, and labels over maps from the fixed vertices.",
+    "nonvacuity": "The four orders are realized by finite cyclic groups and accommodate injections from the eleven vertices. The explicit host at order twenty makes the minimum well-defined.",
+    "preparer": "site-publication-577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
+    "reviewer": "site-review-I--IIEOmfTEyLjhZWZhJk8gth8vwh3VEerEklX2Gweg",
+    "source_sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b",
+    "target_digest": "79862687819c9ece1682500885237a989bc194c9eb21c05d0c83ac210a6e9a97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Two, the request for a structural argument for the minimum host order of the graph named B.",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka pose the structural question in Problem Two. They give the explicit host of order twenty in Theorem Four dot Twenty-Two and establish the exact minimum using checked SAT exclusions in Theorem Five dot One. The proof starts the search at the lower bound of sixteen proved without computation. Proposition Four dot Fifteen obtains seventeen using the computer-assisted degree-five classification.",
+    "revision": "577d8a6dc4b1e3343c42ca2ac74bc10bce2d14f6",
+    "sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b"
+  },
+  "source_digest": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b",
+  "sources": {
+    "README.md": {
+      "sha256": "fa472cf364bc7c1f7a2c4cce866b2eac8cef790f743d4164658d5b3b2673ee7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The five vertices of each copy of the subdivided complete graph are ordered\nas in Definition 4.14. Vertex 10 is the new vertex joining the two copies. -/\ndef fokamBEdges : List (Fin 11 × Fin 11) :=\n  [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 4),\n   (5, 6), (5, 7), (5, 8), (6, 7), (6, 8), (7, 9), (8, 9),\n   (4, 10), (9, 10)]\n\ndef fokamBAdj (u v : Fin 11) : Prop :=\n  (u, v) ∈ fokamBEdges ∨ (v, u) ∈ fokamBEdges\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Γ : Type) [AddCommGroup Γ] [Fintype Γ],\n    16 ≤ Fintype.card Γ →\n    Fintype.card Γ < 20 →\n    ¬ ∃ (S : Set Γ) (label : Fin 11 → Γ),\n      0 ∉ S ∧\n      (∀ s : Γ, s ∈ S ↔ -s ∈ S) ∧\n      Function.Injective label ∧\n      ∀ u v : Fin 11, u ≠ v → (fokamBAdj u v ↔ label u - label v ∈ S)\n",
+    "state": "preparing",
+    "target_digest": "79862687819c9ece1682500885237a989bc194c9eb21c05d0c83ac210a6e9a97"
+  },
+  "target_id": "proposition"
+}
